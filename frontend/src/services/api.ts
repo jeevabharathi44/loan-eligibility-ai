@@ -9,9 +9,15 @@ import {
   Prediction,
 } from '../types';
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api';
+const RAW_API_URL = import.meta.env.VITE_API_BASE_URL;
+const API_BASE_URL = RAW_API_URL
+  ? RAW_API_URL.replace(/\/+$/, '').endsWith('/api')
+    ? RAW_API_URL.replace(/\/+$/, '')
+    : `${RAW_API_URL.replace(/\/+$/, '')}/api`
+  : '/api';
 
 export const isStaticDeployment = (): boolean => {
+  if (import.meta.env.VITE_API_BASE_URL) return false;
   if (typeof window === 'undefined') return false;
   const host = window.location.hostname;
   return (
