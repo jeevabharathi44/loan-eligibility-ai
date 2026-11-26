@@ -10,10 +10,10 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: "3.11.9"
-      - key: JWT_SECRET
+      - key: SECRET_KEY
         generateValue: true
       - key: CORS_ORIGINS
-        value: "*"
+        value: '["*"]'
 
   - type: web
     name: loan-eligibility-ai-web
